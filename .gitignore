@@ -1,0 +1,24 @@
+# STS / Eclipse workspace
+.metadata/
+.settings/
+.classpath
+.project
+
+# Maven build files
+**/target/
+
+# IDE files
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db

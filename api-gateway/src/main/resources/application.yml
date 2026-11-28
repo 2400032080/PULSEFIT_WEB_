@@ -1,0 +1,68 @@
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: member-service
+              uri: lb://MEMBER-SERVICE
+              predicates:
+                - Path=/members/**
+
+            - id: subscription-service
+              uri: lb://SUBSCRIPTION-SERVICE
+              predicates:
+                - Path=/subscriptions/**
+
+            - id: attendance-service
+              uri: lb://ATTENDANCE-SERVICE
+              predicates:
+                - Path=/attendance/**
+
+            - id: performance-service
+              uri: lb://PERFORMANCE-SERVICE
+              predicates:
+                - Path=/performance/**
+
+            - id: auth-service
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/auth/**
+
+          cors:
+            mappings:
+              "/**":
+                allowed-origins:
+                  - "http://localhost:5173"
+                allowed-methods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowed-headers:
+                  - "*"
+                allow-credentials: true
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${PULSEFIT_JWT_SECRET}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+logging:
+ level:
+  org.springframework.cloud.loadbalancer: TRACE
+  org.springframework.cloud.client.discovery: DEBUG
+  com.netflix.discovery: INFO
